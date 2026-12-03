@@ -1,0 +1,19 @@
+---
+apiVersion: v2
+appVersion: 1.5.1
+description: Wyoming Vosk
+name: wyoming-vosk
+version: 1.0.1
+kubeVersion: '>=1.32.0-0'
+keywords:
+  - ipmi
+home: https://github.com/reitermarkus/helm-charts/tree/main/charts/wyoming-vosk
+sources:
+  - https://github.com/rhasspy/wyoming-vosk
+maintainers:
+  - name: reitermarkus
+    email: me@reitermark.us
+dependencies:
+  - name: common
+    repository: https://bjw-s-labs.github.io/helm-charts/
+    version: 5.3.0
