@@ -2073,6 +2073,36 @@ entries:
     version: 6.6.0
   inventree:
   - apiVersion: v2
+    appVersion: 1.7.5
+    created: "2026-12-03T02:06:43.301937211Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.3.0
+    - condition: redis-ha.enabled
+      name: redis-ha
+      repository: https://dandydeveloper.github.io/charts
+      version: 4.39.0
+    description: InvenTree is a self-hosted inventory management system
+    digest: 7726ec00cb8106d80092afd5fed133bc5baf8203c196027368e95bdf75d5a0f0
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/inventree
+    icon: https://inventree.org/assets/logo.png
+    keywords:
+    - inventree
+    - inventory
+    kubeVersion: '>=1.16.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: inventree
+    sources:
+    - https://inventree.org
+    - https://github.com/inventree/inventree
+    - https://hub.docker.com/r/inventree/inventree
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/inventree-16.7.4/inventree-16.7.4.tgz
+    version: 16.7.4
+  - apiVersion: v2
     appVersion: 1.7.4
     created: "2026-11-26T22:34:59.326672173Z"
     dependencies:
@@ -22616,4 +22646,4 @@ entries:
     urls:
     - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-supertonic3-1.0.0/wyoming-supertonic3-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-03T01:29:25.637363779Z"
+generated: "2026-12-03T02:06:43.302700381Z"
