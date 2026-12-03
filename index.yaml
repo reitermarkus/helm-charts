@@ -22574,6 +22574,28 @@ entries:
   wyoming-supertonic3:
   - apiVersion: v2
     appVersion: sha-46f69ca
+    created: "2026-12-03T01:29:25.635918362Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.3.0
+    description: Wyoming Supertonic 3
+    digest: ab4786ab8874e19780d2782f810d92a6e8cde283692f5c06043902474a8fba66
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/wyoming-supertonic3
+    keywords:
+    - ipmi
+    kubeVersion: '>=1.32.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: wyoming-supertonic3
+    sources:
+    - https://github.com/marco-taylor/supertonic3-tts-german-wyoming
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-supertonic3-1.0.1/wyoming-supertonic3-1.0.1.tgz
+    version: 1.0.1
+  - apiVersion: v2
+    appVersion: sha-46f69ca
     created: "2026-12-03T01:20:50.789656068Z"
     dependencies:
     - name: common
@@ -22594,4 +22616,4 @@ entries:
     urls:
     - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-supertonic3-1.0.0/wyoming-supertonic3-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-03T01:20:50.790281112Z"
+generated: "2026-12-03T01:29:25.637363779Z"
