@@ -1,0 +1,19 @@
+---
+apiVersion: v2
+appVersion: sha-46f69ca
+description: Wyoming Supertonic 3
+name: wyoming-supertonic3
+version: 1.0.0
+kubeVersion: '>=1.32.0-0'
+keywords:
+  - ipmi
+home: https://github.com/reitermarkus/helm-charts/tree/main/charts/wyoming-supertonic3
+sources:
+  - https://github.com/marco-taylor/supertonic3-tts-german-wyoming
+maintainers:
+  - name: reitermarkus
+    email: me@reitermark.us
+dependencies:
+  - name: common
+    repository: https://bjw-s-labs.github.io/helm-charts/
+    version: 5.3.0
