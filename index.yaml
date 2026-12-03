@@ -22571,4 +22571,27 @@ entries:
     urls:
     - https://reitermarkus.github.io/helm-charts/stable/traefik-forward-auth-2.3.0.tgz
     version: 2.3.0
-generated: "2026-11-26T22:34:59.327563217Z"
+  wyoming-supertonic3:
+  - apiVersion: v2
+    appVersion: sha-46f69ca
+    created: "2026-12-03T01:20:50.789656068Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.3.0
+    description: Wyoming Supertonic 3
+    digest: 5198dbc21a9693149647a6aeed6600ff8bf5f7770bb42083982460873bc8724f
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/wyoming-supertonic3
+    keywords:
+    - ipmi
+    kubeVersion: '>=1.32.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: wyoming-supertonic3
+    sources:
+    - https://github.com/marco-taylor/supertonic3-tts-german-wyoming
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-supertonic3-1.0.0/wyoming-supertonic3-1.0.0.tgz
+    version: 1.0.0
+generated: "2026-12-03T01:20:50.790281112Z"
