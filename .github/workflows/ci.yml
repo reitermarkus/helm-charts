@@ -104,9 +104,9 @@ jobs:
       matrix:
         chart: ${{ fromJSON(needs.find-changed.outputs.changed-charts) }}
         k8s_version:
-          - v1.35.9
-          - v1.36.5
-          - v1.37.1
+          - v1.35.11
+          - v1.36.7
+          - v1.37.3
       fail-fast: false
     steps:
       - name: Checkout
