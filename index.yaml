@@ -22646,4 +22646,27 @@ entries:
     urls:
     - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-supertonic3-1.0.0/wyoming-supertonic3-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-03T02:06:43.302700381Z"
+  wyoming-vosk:
+  - apiVersion: v2
+    appVersion: 1.5.1
+    created: "2026-12-05T20:31:46.684588281Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.3.0
+    description: Wyoming Vosk
+    digest: 29ca825d18e284b19c368ec96d8977fd10577739347be55b52fe318b9346485f
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/wyoming-vosk
+    keywords:
+    - ipmi
+    kubeVersion: '>=1.32.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: wyoming-vosk
+    sources:
+    - https://github.com/rhasspy/wyoming-vosk
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-vosk-1.0.1/wyoming-vosk-1.0.1.tgz
+    version: 1.0.1
+generated: "2026-12-05T20:31:46.685630714Z"
