@@ -22631,6 +22631,29 @@ entries:
     urls:
     - https://reitermarkus.github.io/helm-charts/stable/traefik-forward-auth-2.3.0.tgz
     version: 2.3.0
+  wyoming-moonshine:
+  - apiVersion: v2
+    appVersion: latest
+    created: "2026-12-08T19:09:52.611864435Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.3.0
+    description: Wyoming Moonshine
+    digest: 58f7bde40a648761dfaca77d2d50f23bd5736c85d00a1577f18edf47efdfc5d8
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/wyoming-moonshine
+    keywords:
+    - ipmi
+    kubeVersion: '>=1.32.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: wyoming-moonshine
+    sources:
+    - https://github.com/marco-taylor/moonshine-stt-wyoming
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-moonshine-1.0.0/wyoming-moonshine-1.0.0.tgz
+    version: 1.0.0
   wyoming-supertonic3:
   - apiVersion: v2
     appVersion: sha-46f69ca
@@ -22699,4 +22722,4 @@ entries:
     urls:
     - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-vosk-1.0.1/wyoming-vosk-1.0.1.tgz
     version: 1.0.1
-generated: "2026-12-05T20:44:21.833769436Z"
+generated: "2026-12-08T19:09:52.612681853Z"
