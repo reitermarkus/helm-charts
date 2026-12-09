@@ -3,7 +3,7 @@ apiVersion: v2
 appVersion: sha-46f69ca
 description: Wyoming Supertonic 3
 name: wyoming-supertonic3
-version: 1.0.1
+version: 1.1.0
 kubeVersion: '>=1.32.0-0'
 keywords:
   - ipmi
