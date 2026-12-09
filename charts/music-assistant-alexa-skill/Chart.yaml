@@ -3,7 +3,7 @@ apiVersion: v2
 appVersion: 0.0.39-beta
 description: Music Assistant Alexa Skill
 name: music-assistant-alexa-skill
-version: 1.0.0
+version: 1.1.0
 kubeVersion: '>=1.32.0-0'
 keywords:
   - ipmi
