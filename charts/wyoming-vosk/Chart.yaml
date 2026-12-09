@@ -3,7 +3,7 @@ apiVersion: v2
 appVersion: 1.5.1
 description: Wyoming Vosk
 name: wyoming-vosk
-version: 1.0.1
+version: 1.1.0
 kubeVersion: '>=1.32.0-0'
 keywords:
   - ipmi
