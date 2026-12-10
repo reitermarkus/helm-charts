@@ -13341,6 +13341,31 @@ entries:
     version: 1.1.0
   mumble:
   - apiVersion: v2
+    appVersion: 1.6.1001
+    created: "2026-12-10T23:54:19.58437039Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.4.0
+    description: Mumble Server
+    digest: f6db7dac84800afdd2478f04ddf09f66154fb20e02468ddc35e3c8e5ecb5a0b5
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/mumble
+    icon: https://www.mumble.info/css/mumble.svg
+    keywords:
+    - mumble
+    - voice-chat
+    kubeVersion: '>=1.20.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: mumble
+    sources:
+    - https://github.com/mumble-voip/mumble-docker
+    - https://hub.docker.com/r/mumblevoip/mumble-server
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/mumble-5.4.1/mumble-5.4.1.tgz
+    version: 5.4.1
+  - apiVersion: v2
     appVersion: 1.6.870
     created: "2026-12-10T21:53:17.993496928Z"
     dependencies:
@@ -23109,4 +23134,4 @@ entries:
     urls:
     - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-vosk-1.0.1/wyoming-vosk-1.0.1.tgz
     version: 1.0.1
-generated: "2026-12-10T21:53:20.891180036Z"
+generated: "2026-12-10T23:54:19.585194404Z"
