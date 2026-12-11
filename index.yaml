@@ -20978,6 +20978,30 @@ entries:
   teamspeak:
   - apiVersion: v2
     appVersion: 3.13.9
+    created: "2026-12-11T01:37:12.140870221Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.4.0
+    description: TeamSpeak Server
+    digest: 3e4612510c420b8763838d175d9b0a9683ece884e9da82cb2d0e2820e40c7e68
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/teamspeak
+    icon: https://teamspeak.com/user/themes/teamspeak/images/logo_inverse.svg
+    keywords:
+    - teamspeak
+    - voice-chat
+    kubeVersion: '>=1.20.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: teamspeak
+    sources:
+    - https://hub.docker.com/_/teamspeak
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/teamspeak-5.4.1/teamspeak-5.4.1.tgz
+    version: 5.4.1
+  - apiVersion: v2
+    appVersion: 3.13.9
     created: "2026-12-10T21:53:20.063420338Z"
     dependencies:
     - name: common
@@ -23134,4 +23158,4 @@ entries:
     urls:
     - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-vosk-1.0.1/wyoming-vosk-1.0.1.tgz
     version: 1.0.1
-generated: "2026-12-10T23:54:19.585194404Z"
+generated: "2026-12-11T01:37:12.142852609Z"
