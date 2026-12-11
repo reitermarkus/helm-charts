@@ -84,7 +84,7 @@ controllers:
           # -- image repository
           repository: quay.io/ricardbejarano/ts3exporter
           # -- image tag
-          tag: 0.0.7
+          tag: 0.0.7@sha256:3f3e2fceb82365320446728474502b1dd26de1123e6eb9ffcc0626003c743d0e
           # -- image pull policy
           pullPolicy: IfNotPresent
         args:
