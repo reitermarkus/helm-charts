@@ -154,12 +154,14 @@ jobs:
       - name: Run tests
         run: |
           # FIXME: https://github.com/helm-unittest/helm-unittest/issues/777
-          helm plugin install https://github.com/helm-unittest/helm-unittest --version v1.1.1 --verify=false
-          helm dep update '${{ matrix.chart.path }}'
-          helm unittest -f "tests/**/*_test.yaml" '${{ matrix.chart.path }}'
+          helm plugin install https://github.com/helm-unittest/helm-unittest --version v1.3.0 --verify=false
+          helm dep update "${CHART}"
+          helm unittest -f "tests/**/*_test.yaml" "${CHART}"
+        env:
+          CHART: ${{ matrix.chart.path }}
 
-  bump-chart-version:
-    name: bump-chart-version (${{ matrix.chart.name }})
+  update-pr:
+    name: update-pr (${{ matrix.chart.name }})
     needs: [find-changed]
     permissions:
       contents: write
@@ -173,17 +175,40 @@ jobs:
       fail-fast: false
     steps:
       - name: Generate GitHub API token
-        id: generate-token
-        uses: getsentry/action-github-app-token@5c1e90706fe007857338ac1bfbd7a4177db2f789 # v4.0.0
+        id: app-token
+        uses: actions/create-github-app-token@v3
         with:
-          app_id: ${{ secrets.GH_APP_ID }}
-          private_key: ${{ secrets.GH_APP_KEY }}
+          client-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_APP_KEY }}
 
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
-          token: ${{ steps.generate-token.outputs.token }}
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: Set up Helm
+        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+        with:
+          version: v4.3.3
+
+      - name: Update chart schema
+        id: update-chart-schema
+        run: |
+          helm dependency update "${CHART}"
+          pushd "${CHART}"
+          tar -xzOf charts/common-*.tgz common/values.schema.json | jq > values.schema.json
+          if ! git diff-files --quiet then
+            echo 'schema-changed=true' >> "${GITHUB_OUTPUT}"
+          fi
+        env:
+          CHART: ${{ matrix.chart.path }}
+
+      - name: Update pull request
+        if: steps.update-chart-schema.outputs.schema-changed
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7
+        with:
+          commit_message: Update ${{ matrix.chart.name }} JSON schema.
 
       - name: Bump chart version
         id: bump-chart-version
