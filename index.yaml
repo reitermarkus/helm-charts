@@ -2142,6 +2142,29 @@ entries:
     urls:
     - https://reitermarkus.github.io/helm-charts/stable/freshrss-6.6.0.tgz
     version: 6.6.0
+  icecast:
+  - apiVersion: v2
+    appVersion: 2.5.0
+    created: "2026-12-18T17:51:02.489355638Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.4.0
+    description: Icecast
+    digest: 1c9f02ce8af51c4dcf77fdcb64b889ac44013663d6b143264f664edfd486003f
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/icecast
+    keywords:
+    - icecast
+    kubeVersion: '>=1.32.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: icecast
+    sources:
+    - https://github.com/libretime/icecast-docker
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/icecast-1.0.0/icecast-1.0.0.tgz
+    version: 1.0.0
   inventree:
   - apiVersion: v2
     appVersion: 1.7.7
@@ -23271,4 +23294,4 @@ entries:
     urls:
     - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-vosk-1.0.1/wyoming-vosk-1.0.1.tgz
     version: 1.0.1
-generated: "2026-12-18T02:18:12.19815432Z"
+generated: "2026-12-18T17:51:02.490431556Z"
