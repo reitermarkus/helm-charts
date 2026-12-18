@@ -1,0 +1,19 @@
+---
+apiVersion: v2
+appVersion: 2.5.0
+description: Icecast
+name: icecast
+version: 1.0.0
+kubeVersion: '>=1.32.0-0'
+keywords:
+  - icecast
+home: https://github.com/reitermarkus/helm-charts/tree/main/charts/icecast
+sources:
+  - https://github.com/libretime/icecast-docker
+maintainers:
+  - name: reitermarkus
+    email: me@reitermark.us
+dependencies:
+  - name: common
+    repository: https://bjw-s-labs.github.io/helm-charts/
+    version: 5.4.0

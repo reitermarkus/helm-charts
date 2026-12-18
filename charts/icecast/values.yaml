@@ -1,0 +1,115 @@
+#
+# IMPORTANT NOTE
+#
+# This chart inherits from a common library chart. You can check the default values/options here:
+# https://github.com/bjw-s-labs/helm-charts/blob/main/charts/library/common/values.yaml
+#
+
+controllers:
+  icecast:
+    initContainers:
+      config:
+        image:
+          # -- image repository
+          repository: ghcr.io/libretime/icecast
+          # -- image tag
+          tag: '{{ .Chart.AppVersion }}'
+          # -- image pull policy
+          pullPolicy: IfNotPresent
+        command:
+          - bash
+          - -c
+          - |
+            cp /etc/icecast.xml /config/icecast.xml
+
+            # Remove closing tag.
+            sed 's|</icecast>||' /etc/icecast.xml > /config/icecast.xml
+
+            {{- range .Values.relays }}
+            echo '    <relay>
+                    <local-mount>{{ .localMount }}</local-mount>
+                    <on-demand>{{ .onDemand | default true }}</on-demand>
+                    <upstream type="{{ .upstream.type | default "normal" }}">
+                        <uri>{{ .upstream.uri }}</uri>
+                        <relay-shoutcast-metadata>{{ .upstream.relayShoutcastMetadata | default false }}</relay-shoutcast-metadata>
+                    </upstream>
+                </relay>' >> /config/icecast.xml
+            {{- end }}
+
+            # Re-add closing tag.
+            echo '</icecast>' >> /config/icecast.xml
+
+            chmod 0600 /config/icecast.xml
+            cat /config/icecast.xml
+
+    containers:
+      server:
+        image:
+          # -- image repository
+          repository: ghcr.io/libretime/icecast
+          # -- image tag
+          tag: '{{ .Chart.AppVersion }}'
+          # -- image pull policy
+          pullPolicy: IfNotPresent
+        command:
+          - bash
+          - -c
+          - |
+            echo "Starting."
+
+            set -x
+            cat /etc/icecast.xml
+
+            icecast -c /etc/icecast.xml
+        # -- environment variables. See more environment variables in the [icecast documentation](https://github.com/mneveroff/icecast/blob/HEAD/README.md).
+        # @default -- See below
+        env: {}
+          # TZ: UTC
+        ports:
+          - name: http
+            containerPort: 8000
+        probes:
+          liveness:
+            enabled: true
+            type: HTTP
+            path: /status-json.xsl
+            port: http
+          readiness:
+            enabled: true
+            type: HTTP
+            path: /status-json.xsl
+            port: http
+          startup:
+            enabled: true
+            type: HTTP
+            path: /status-json.xsl
+            port: http
+
+# -- Configures service settings for the chart.
+# @default -- See values.yaml
+service:
+  web:
+    controller: icecast
+    ports:
+      http:
+        port: 8000
+        targetPort: http
+
+relays: []
+  # - localMount: /different.ogg
+  #   onDemand: false
+  #   upstream:
+  #     type: normal
+  #     url: http://localhost:8080/example.ogg
+  #     relayShoutcastMetadata: false
+
+persistence:
+  etc:
+    type: emptyDir
+    advancedMounts:
+      icecast:
+        config:
+          - path: /config
+        server:
+          - path: /etc/icecast.xml
+            subPath: icecast.xml
