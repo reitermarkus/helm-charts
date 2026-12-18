@@ -28,7 +28,7 @@ controllers:
             {{- range .Values.relays }}
             echo '    <relay>
                     <local-mount>{{ .localMount }}</local-mount>
-                    <on-demand>{{ .onDemand | default true }}</on-demand>
+                    <on-demand>{{ not (eq .onDemand false) }}</on-demand>
                     <upstream type="{{ .upstream.type | default "normal" }}">
                         <uri>{{ .upstream.uri }}</uri>
                         <relay-shoutcast-metadata>{{ .upstream.relayShoutcastMetadata | default false }}</relay-shoutcast-metadata>
