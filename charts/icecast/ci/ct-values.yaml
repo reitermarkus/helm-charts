@@ -1,0 +1,7 @@
+relays:
+  - localMount: /different.ogg
+    onDemand: false
+    upstream:
+      type: normal
+      url: http://localhost:8080/example.ogg
+      relayShoutcastMetadata: false
