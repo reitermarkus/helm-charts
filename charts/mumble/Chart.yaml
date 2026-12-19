@@ -3,7 +3,7 @@ apiVersion: v2
 appVersion: 1.6.1001
 description: Mumble Server
 name: mumble
-version: 5.4.1
+version: 5.4.2
 kubeVersion: '>=1.36.0-0'
 keywords:
   - mumble
