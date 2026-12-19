@@ -4,7 +4,7 @@ appVersion: 1.2.1
 description: Prometheus NUT Exporter
 name: prometheus-nut-exporter
 version: 2.4.0
-kubeVersion: '>=1.32.0-0'
+kubeVersion: '>=1.36.0-0'
 keywords:
   - nut
   - ups

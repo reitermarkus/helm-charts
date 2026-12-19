@@ -4,7 +4,7 @@ appVersion: main
 description: Dedicated server for 7 Days to Die
 name: sdtd
 version: 5.4.0
-kubeVersion: '>=1.16.0-0'
+kubeVersion: '>=1.36.0-0'
 keywords:
   - sdtd
   - 7d2d

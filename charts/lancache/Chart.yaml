@@ -4,7 +4,7 @@ appVersion: latest
 description: LanCache is a caching proxy server for game downloads
 name: lancache
 version: 5.4.0
-kubeVersion: '>=1.16.0-0'
+kubeVersion: '>=1.36.0-0'
 keywords:
   - lancache
   - steam
