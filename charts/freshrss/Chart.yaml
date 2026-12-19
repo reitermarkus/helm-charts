@@ -3,7 +3,7 @@ apiVersion: v2
 appVersion: 1.31.0
 description: FreshRSS is a self-hosted RSS feed aggregator
 name: freshrss
-version: 10.6.0
+version: 10.6.1
 kubeVersion: '>=1.36.0-0'
 keywords:
   - freshrss
