@@ -104,9 +104,9 @@ jobs:
       matrix:
         chart: ${{ fromJSON(needs.find-changed.outputs.changed-charts) }}
         k8s_version:
-          - v1.35.11
-          - v1.36.7
-          - v1.37.3
+          - v1.36.8
+          - v1.37.4
+          - v1.38.0
       fail-fast: false
     steps:
       - name: Checkout
@@ -198,7 +198,7 @@ jobs:
           helm dependency update "${CHART}"
           pushd "${CHART}"
           tar -xzOf charts/common-*.tgz common/values.schema.json | jq > values.schema.json
-          if ! git diff-files --quiet then
+          if ! git diff-files --quiet; then
             echo 'schema-changed=true' >> "${GITHUB_OUTPUT}"
           fi
         env:

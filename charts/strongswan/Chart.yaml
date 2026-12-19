@@ -4,7 +4,7 @@ appVersion: 2.2.0
 description: strongSwan – the OpenSource IPsec-based VPN Solution
 name: strongswan
 version: 7.4.0
-kubeVersion: '>=1.16.0-0'
+kubeVersion: '>=1.36.0-0'
 keywords:
   - strongswan
   - vpn

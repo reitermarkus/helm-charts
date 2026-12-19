@@ -4,7 +4,7 @@ appVersion: 1.7.7
 description: InvenTree is a self-hosted inventory management system
 name: inventree
 version: 16.9.0
-kubeVersion: '>=1.16.0-0'
+kubeVersion: '>=1.36.0-0'
 keywords:
   - inventree
   - inventory

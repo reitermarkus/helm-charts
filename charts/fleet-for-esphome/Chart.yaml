@@ -4,7 +4,7 @@ appVersion: 1.8.1
 description: Fleet for ESPHome
 name: fleet-for-esphome
 version: 0.7.1
-kubeVersion: '>=1.32.0-0'
+kubeVersion: '>=1.36.0-0'
 keywords:
   - esphome
 home: https://github.com/reitermarkus/helm-charts/tree/main/charts/fleet-for-esphome
