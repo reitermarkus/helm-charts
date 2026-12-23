@@ -3,7 +3,7 @@ apiVersion: v2
 appVersion: 5.3.0
 description: openHAB - a vendor and technology agnostic open source automation software for your home
 name: openhab
-version: 7.5.1
+version: 7.6.0
 kubeVersion: '>=1.36.0-0'
 keywords:
   - openhab
