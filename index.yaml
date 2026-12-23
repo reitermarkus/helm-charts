@@ -15018,6 +15018,32 @@ entries:
     version: 1.0.0
   openhab:
   - apiVersion: v2
+    appVersion: 5.3.0
+    created: "2026-12-23T20:58:09.532785108Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.4.0
+    description: openHAB - a vendor and technology agnostic open source automation
+      software for your home
+    digest: 9c6686c3a6a2c6caac1ac7284d8ec1f72f1bbd4d4b4e4882dae7f9d1996db92c
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/openhab
+    icon: https://www.openhab.org/openhab-logo-square.png
+    keywords:
+    - openhab
+    - home-automation
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: openhab
+    sources:
+    - https://www.openhab.org
+    - https://hub.docker.com/r/openhab/openhab
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/openhab-7.6.0/openhab-7.6.0.tgz
+    version: 7.6.0
+  - apiVersion: v2
     appVersion: 5.2.5
     created: "2026-12-19T15:19:36.036427355Z"
     dependencies:
@@ -23755,4 +23781,4 @@ entries:
     urls:
     - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-vosk-1.0.1/wyoming-vosk-1.0.1.tgz
     version: 1.0.1
-generated: "2026-12-19T15:19:37.42634746Z"
+generated: "2026-12-23T20:58:09.533501402Z"
