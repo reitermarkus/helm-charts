@@ -2259,6 +2259,36 @@ entries:
     version: 1.0.0
   inventree:
   - apiVersion: v2
+    appVersion: 1.7.8
+    created: "2026-12-24T16:17:53.060709848Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.4.0
+    - condition: redis-ha.enabled
+      name: redis-ha
+      repository: https://dandydeveloper.github.io/charts
+      version: 4.53.0
+    description: InvenTree is a self-hosted inventory management system
+    digest: 0f72b87f1beefa5f98f4039b566fe724608aa8874e430d8d1ac3693ed11be30c
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/inventree
+    icon: https://inventree.org/assets/logo.png
+    keywords:
+    - inventree
+    - inventory
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: inventree
+    sources:
+    - https://inventree.org
+    - https://github.com/inventree/inventree
+    - https://hub.docker.com/r/inventree/inventree
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/inventree-16.10.1/inventree-16.10.1.tgz
+    version: 16.10.1
+  - apiVersion: v2
     appVersion: 1.7.7
     created: "2026-12-23T21:08:50.742864965Z"
     dependencies:
@@ -23811,4 +23841,4 @@ entries:
     urls:
     - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-vosk-1.0.1/wyoming-vosk-1.0.1.tgz
     version: 1.0.1
-generated: "2026-12-23T21:08:50.743762843Z"
+generated: "2026-12-24T16:17:53.061938341Z"
