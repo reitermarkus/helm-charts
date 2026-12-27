@@ -342,6 +342,31 @@ entries:
     version: 0.1.0
   freshrss:
   - apiVersion: v2
+    appVersion: 1.31.1
+    created: "2026-12-27T01:12:04.174339839Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.4.0
+    description: FreshRSS is a self-hosted RSS feed aggregator
+    digest: ee483588ace9be2e82c4ea73814a0f3715226642a08eb2ccda5956d978caa1b3
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/freshrss
+    icon: https://avatars.githubusercontent.com/u/9414285
+    keywords:
+    - freshrss
+    - rss
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: freshrss
+    sources:
+    - https://github.com/FreshRSS/FreshRSS
+    - https://hub.docker.com/r/linuxserver/freshrss
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/freshrss-10.6.2/freshrss-10.6.2.tgz
+    version: 10.6.2
+  - apiVersion: v2
     appVersion: 1.31.0
     created: "2026-12-19T15:19:34.797841138Z"
     dependencies:
@@ -23841,4 +23866,4 @@ entries:
     urls:
     - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-vosk-1.0.1/wyoming-vosk-1.0.1.tgz
     version: 1.0.1
-generated: "2026-12-24T16:17:53.061938341Z"
+generated: "2026-12-27T01:12:04.175137747Z"
