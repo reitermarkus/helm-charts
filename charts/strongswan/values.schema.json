@@ -1035,6 +1035,21 @@
           "description": "Node selection constraint.\nSee https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector",
           "type": "object"
         },
+        "os": {
+          "additionalProperties": false,
+          "description": "The Pod uses this operating system.",
+          "properties": {
+            "name": {
+              "description": "The name identifies the operating system.",
+              "enum": [
+                "linux",
+                "windows"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
         "priorityClassName": {
           "description": "Custom priority class for different treatment by the scheduler.",
           "type": "string"
@@ -1588,7 +1603,7 @@
                   },
                   "strategy": {
                     "default": "RollingUpdate",
-                    "description": "Controller upgrade strategy. `Recreate` requires Kubernetes 1.38 or newer, or Kubernetes 1.37 with the `StatefulSetRecreateStrategy` feature gate enabled.",
+                    "description": "The strategy controls how Kubernetes updates the StatefulSet. `Recreate` deletes all Pods before it creates replacements. It requires Kubernetes 1.38 or newer, or Kubernetes 1.37 with the `StatefulSetRecreateStrategy` feature gate enabled.",
                     "enum": [
                       "OnDelete",
                       "Recreate",
@@ -3015,6 +3030,21 @@
                   ]
                 },
                 "description": "Node selection constraint.\nSee https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector",
+                "type": "object"
+              },
+              "os": {
+                "additionalProperties": false,
+                "description": "The Pod uses this operating system.",
+                "properties": {
+                  "name": {
+                    "description": "The name identifies the operating system.",
+                    "enum": [
+                      "linux",
+                      "windows"
+                    ],
+                    "type": "string"
+                  }
+                },
                 "type": "object"
               },
               "priorityClassName": {
@@ -6050,23 +6080,25 @@
                           "type": "string"
                         },
                         "protocol": {
-                          "description": "Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires Kubernetes 1.38 or newer)",
+                          "description": "HTTP probes use HTTP1 by default. The chart writes protocol on Kubernetes 1.38 or newer and accepts HTTP as an alias for HTTP1. HTTP2 uses HTTP/2 without TLS (h2c). It requires the HTTP scheme and an empty httpGet.host.",
                           "enum": [
-                            "HTTP",
-                            "HTTP2"
+                            "HTTP1",
+                            "HTTP2",
+                            "HTTP"
                           ],
                           "type": "string"
                         },
                         "mode": {
-                          "description": "Connection mode for GRPC probes. Set to 'TLS' to use TLS without certificate verification. (Requires Kubernetes 1.38 or newer)",
+                          "description": "gRPC probes use Plaintext by default. The chart writes mode on Kubernetes 1.38 or newer and accepts PLAINTEXT as an alias for Plaintext. TLS mode does not include certificate verification.",
                           "enum": [
-                            "PLAINTEXT",
-                            "TLS"
+                            "Plaintext",
+                            "TLS",
+                            "PLAINTEXT"
                           ],
                           "type": "string"
                         },
                         "spec": {
-                          "description": "Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged with values derived from `type`/`command`/`path`/`port`. Typical fields include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`, `failureThreshold`.",
+                          "description": "For built-in probes, the specification sets timing and failure limits. If you set `custom: true`, it defines the probe. HTTP2 requires the HTTP scheme and an empty `httpGet.host`.",
                           "properties": {
                             "exec": {
                               "description": "Exec specifies the action to take.",
@@ -6305,23 +6337,25 @@
                           "type": "string"
                         },
                         "protocol": {
-                          "description": "Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires Kubernetes 1.38 or newer)",
+                          "description": "HTTP probes use HTTP1 by default. The chart writes protocol on Kubernetes 1.38 or newer and accepts HTTP as an alias for HTTP1. HTTP2 uses HTTP/2 without TLS (h2c). It requires the HTTP scheme and an empty httpGet.host.",
                           "enum": [
-                            "HTTP",
-                            "HTTP2"
+                            "HTTP1",
+                            "HTTP2",
+                            "HTTP"
                           ],
                           "type": "string"
                         },
                         "mode": {
-                          "description": "Connection mode for GRPC probes. Set to 'TLS' to use TLS without certificate verification. (Requires Kubernetes 1.38 or newer)",
+                          "description": "gRPC probes use Plaintext by default. The chart writes mode on Kubernetes 1.38 or newer and accepts PLAINTEXT as an alias for Plaintext. TLS mode does not include certificate verification.",
                           "enum": [
-                            "PLAINTEXT",
-                            "TLS"
+                            "Plaintext",
+                            "TLS",
+                            "PLAINTEXT"
                           ],
                           "type": "string"
                         },
                         "spec": {
-                          "description": "Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged with values derived from `type`/`command`/`path`/`port`. Typical fields include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`, `failureThreshold`.",
+                          "description": "For built-in probes, the specification sets timing and failure limits. If you set `custom: true`, it defines the probe. HTTP2 requires the HTTP scheme and an empty `httpGet.host`.",
                           "properties": {
                             "exec": {
                               "description": "Exec specifies the action to take.",
@@ -6560,23 +6594,25 @@
                           "type": "string"
                         },
                         "protocol": {
-                          "description": "Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires Kubernetes 1.38 or newer)",
+                          "description": "HTTP probes use HTTP1 by default. The chart writes protocol on Kubernetes 1.38 or newer and accepts HTTP as an alias for HTTP1. HTTP2 uses HTTP/2 without TLS (h2c). It requires the HTTP scheme and an empty httpGet.host.",
                           "enum": [
-                            "HTTP",
-                            "HTTP2"
+                            "HTTP1",
+                            "HTTP2",
+                            "HTTP"
                           ],
                           "type": "string"
                         },
                         "mode": {
-                          "description": "Connection mode for GRPC probes. Set to 'TLS' to use TLS without certificate verification. (Requires Kubernetes 1.38 or newer)",
+                          "description": "gRPC probes use Plaintext by default. The chart writes mode on Kubernetes 1.38 or newer and accepts PLAINTEXT as an alias for Plaintext. TLS mode does not include certificate verification.",
                           "enum": [
-                            "PLAINTEXT",
-                            "TLS"
+                            "Plaintext",
+                            "TLS",
+                            "PLAINTEXT"
                           ],
                           "type": "string"
                         },
                         "spec": {
-                          "description": "Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged with values derived from `type`/`command`/`path`/`port`. Typical fields include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`, `failureThreshold`.",
+                          "description": "For built-in probes, the specification sets timing and failure limits. If you set `custom: true`, it defines the probe. HTTP2 requires the HTTP scheme and an empty `httpGet.host`.",
                           "properties": {
                             "exec": {
                               "description": "Exec specifies the action to take.",
@@ -6968,7 +7004,7 @@
                   "type": "boolean"
                 },
                 "stopSignal": {
-                  "description": "Signal to send to the container process when it stops, overriding the image's STOPSIGNAL. Example: 'SIGTERM' or 'SIGUSR1'. (Requires Kubernetes 1.38 or newer)",
+                  "description": "The stop signal replaces the image's STOPSIGNAL. The chart puts it in lifecycle.stopSignal on Kubernetes 1.38 or newer. If you set stopSignal, set pod.os.name or defaultPodOptions.os.name. On Windows, use SIGTERM or SIGKILL.",
                   "type": "string"
                 },
                 "terminationMessagePath": {
@@ -8415,23 +8451,25 @@
                           "type": "string"
                         },
                         "protocol": {
-                          "description": "Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires Kubernetes 1.38 or newer)",
+                          "description": "HTTP probes use HTTP1 by default. The chart writes protocol on Kubernetes 1.38 or newer and accepts HTTP as an alias for HTTP1. HTTP2 uses HTTP/2 without TLS (h2c). It requires the HTTP scheme and an empty httpGet.host.",
                           "enum": [
-                            "HTTP",
-                            "HTTP2"
+                            "HTTP1",
+                            "HTTP2",
+                            "HTTP"
                           ],
                           "type": "string"
                         },
                         "mode": {
-                          "description": "Connection mode for GRPC probes. Set to 'TLS' to use TLS without certificate verification. (Requires Kubernetes 1.38 or newer)",
+                          "description": "gRPC probes use Plaintext by default. The chart writes mode on Kubernetes 1.38 or newer and accepts PLAINTEXT as an alias for Plaintext. TLS mode does not include certificate verification.",
                           "enum": [
-                            "PLAINTEXT",
-                            "TLS"
+                            "Plaintext",
+                            "TLS",
+                            "PLAINTEXT"
                           ],
                           "type": "string"
                         },
                         "spec": {
-                          "description": "Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged with values derived from `type`/`command`/`path`/`port`. Typical fields include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`, `failureThreshold`.",
+                          "description": "For built-in probes, the specification sets timing and failure limits. If you set `custom: true`, it defines the probe. HTTP2 requires the HTTP scheme and an empty `httpGet.host`.",
                           "properties": {
                             "exec": {
                               "description": "Exec specifies the action to take.",
@@ -8670,23 +8708,25 @@
                           "type": "string"
                         },
                         "protocol": {
-                          "description": "Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires Kubernetes 1.38 or newer)",
+                          "description": "HTTP probes use HTTP1 by default. The chart writes protocol on Kubernetes 1.38 or newer and accepts HTTP as an alias for HTTP1. HTTP2 uses HTTP/2 without TLS (h2c). It requires the HTTP scheme and an empty httpGet.host.",
                           "enum": [
-                            "HTTP",
-                            "HTTP2"
+                            "HTTP1",
+                            "HTTP2",
+                            "HTTP"
                           ],
                           "type": "string"
                         },
                         "mode": {
-                          "description": "Connection mode for GRPC probes. Set to 'TLS' to use TLS without certificate verification. (Requires Kubernetes 1.38 or newer)",
+                          "description": "gRPC probes use Plaintext by default. The chart writes mode on Kubernetes 1.38 or newer and accepts PLAINTEXT as an alias for Plaintext. TLS mode does not include certificate verification.",
                           "enum": [
-                            "PLAINTEXT",
-                            "TLS"
+                            "Plaintext",
+                            "TLS",
+                            "PLAINTEXT"
                           ],
                           "type": "string"
                         },
                         "spec": {
-                          "description": "Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged with values derived from `type`/`command`/`path`/`port`. Typical fields include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`, `failureThreshold`.",
+                          "description": "For built-in probes, the specification sets timing and failure limits. If you set `custom: true`, it defines the probe. HTTP2 requires the HTTP scheme and an empty `httpGet.host`.",
                           "properties": {
                             "exec": {
                               "description": "Exec specifies the action to take.",
@@ -8925,23 +8965,25 @@
                           "type": "string"
                         },
                         "protocol": {
-                          "description": "Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires Kubernetes 1.38 or newer)",
+                          "description": "HTTP probes use HTTP1 by default. The chart writes protocol on Kubernetes 1.38 or newer and accepts HTTP as an alias for HTTP1. HTTP2 uses HTTP/2 without TLS (h2c). It requires the HTTP scheme and an empty httpGet.host.",
                           "enum": [
-                            "HTTP",
-                            "HTTP2"
+                            "HTTP1",
+                            "HTTP2",
+                            "HTTP"
                           ],
                           "type": "string"
                         },
                         "mode": {
-                          "description": "Connection mode for GRPC probes. Set to 'TLS' to use TLS without certificate verification. (Requires Kubernetes 1.38 or newer)",
+                          "description": "gRPC probes use Plaintext by default. The chart writes mode on Kubernetes 1.38 or newer and accepts PLAINTEXT as an alias for Plaintext. TLS mode does not include certificate verification.",
                           "enum": [
-                            "PLAINTEXT",
-                            "TLS"
+                            "Plaintext",
+                            "TLS",
+                            "PLAINTEXT"
                           ],
                           "type": "string"
                         },
                         "spec": {
-                          "description": "Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged with values derived from `type`/`command`/`path`/`port`. Typical fields include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`, `failureThreshold`.",
+                          "description": "For built-in probes, the specification sets timing and failure limits. If you set `custom: true`, it defines the probe. HTTP2 requires the HTTP scheme and an empty `httpGet.host`.",
                           "properties": {
                             "exec": {
                               "description": "Exec specifies the action to take.",
@@ -9333,7 +9375,7 @@
                   "type": "boolean"
                 },
                 "stopSignal": {
-                  "description": "Signal to send to the container process when it stops, overriding the image's STOPSIGNAL. Example: 'SIGTERM' or 'SIGUSR1'. (Requires Kubernetes 1.38 or newer)",
+                  "description": "The stop signal replaces the image's STOPSIGNAL. The chart puts it in lifecycle.stopSignal on Kubernetes 1.38 or newer. If you set stopSignal, set pod.os.name or defaultPodOptions.os.name. On Windows, use SIGTERM or SIGKILL.",
                   "type": "string"
                 },
                 "terminationMessagePath": {
@@ -9399,7 +9441,7 @@
         "type": "object",
         "unevaluatedProperties": false
       },
-      "description": "Define the Pod controllers to generate.\nEach key is a controller identifier. Supported types: deployment (default), statefulset, daemonset, cronjob, job.",
+      "description": "Define the Pod controllers to generate.\nEach key is a controller identifier. Supported types: deployment (default), statefulset, daemonset, cronjob, job.\nFor StatefulSets, Recreate deletes all Pods before it creates replacements. It requires Kubernetes 1.38 or newer, or Kubernetes 1.37 with the StatefulSetRecreateStrategy feature gate enabled.",
       "examples": [
         "controllers:\n  main:\n    containers:\n      main:\n        image:\n          repository: nginx\n          tag: latest"
       ],
@@ -9746,7 +9788,7 @@
           },
           "includeInChecksum": {
             "default": true,
-            "description": "Include this Secret in the `checksum/secrets` pod template annotation so changes can trigger a rolling update. The checksum is a fingerprint of the Secret contents, not the values. A reader who knows the other checksum inputs can use the annotation to test guesses for weak or predictable values. If this Secret contains such values, set `includeInChecksum` to `false`. To restart pods when the Secret changes, use a separate rollout trigger that does not depend on Secret contents.",
+            "description": "Include this Secret in the Pod template annotation `checksum/secrets` so changes can trigger a rolling update. If a key is in both data and stringData, the checksum uses stringData. The annotation contains a fingerprint of the Secret contents. A reader who knows the other checksum inputs can use it to test guesses for weak or predictable values. If the Secret contains such values, set `includeInChecksum` to `false`. To restart Pods when the Secret changes, use a separate rollout trigger that does not depend on its contents.",
             "type": "boolean"
           },
           "includeChecksumInControllers": {
@@ -9794,7 +9836,7 @@
                   "description": "Object form. Renders `value` unless a value stored in an existing Secret is reused.",
                   "properties": {
                     "value": {
-                      "description": "Base64-encoded value, or a template that renders a base64-encoded value. Used when no value is reused from an existing Secret.",
+                      "description": "Helm uses this base64-encoded string if it does not reuse a value from the Secret. If you supply a template, Helm evaluates it with global.templateEvaluation.",
                       "type": "string"
                     },
                     "preferExistingSecret": {
@@ -9829,12 +9871,12 @@
                   "description": "Object form. Renders `value` unless a value stored in an existing Secret is reused.",
                   "properties": {
                     "value": {
-                      "description": "Plain string or a template that renders a string. Helm uses this value if it does not reuse an existing value.",
+                      "description": "Helm uses this string if it does not reuse a value from the Secret. If you supply a template, Helm evaluates it with global.templateEvaluation.",
                       "type": "string"
                     },
                     "preferExistingSecret": {
                       "default": false,
-                      "description": "Set to true to reuse the value for this key on a connected upgrade, even if it is empty. Helm reads and decodes the key from the existing Secret data. If Helm does not find the Secret or key, or renders offline, it uses `value`. Helm needs permission to get Secrets in the release namespace.",
+                      "description": "If true, Helm decodes and reuses the existing value on a connected upgrade, even if it is empty. If the Secret or key is missing, or Helm has no connection, Helm uses `value`. Helm needs permission to get Secrets in the release namespace.",
                       "type": "boolean"
                     }
                   },
@@ -15403,7 +15445,7 @@
                 "type": "string"
               },
               "mode": {
-                "description": "Unix permission bits (octal, 0000 to 01777) for the emptyDir directory. If unset, the directory is created with 0777. (Requires Kubernetes 1.38 or newer)",
+                "description": "The mode controls permissions for the emptyDir directory on Kubernetes 1.38 or newer. The default is 0777. Use a quoted octal value from 0000 to 01777, for example \"0775\". The chart puts an integer in the manifest.",
                 "type": "string"
               }
             },
@@ -15526,7 +15568,7 @@
             "type": "object"
           },
           {
-            "description": "Project one or more sources into a single volume. Sources can be ServiceAccount tokens, ConfigMaps, or Secrets, all mounted in the same directory.",
+            "description": "A projected volume mounts ServiceAccount tokens, ConfigMaps, or Secrets in one directory. Set defaultUser on the volume. To set the owner for one item, use user on that item.",
             "examples": [
               "persistence:\n  api-token:\n    type: projected\n    sources:\n      - serviceAccountToken:\n          audience: https://api.example.com\n          expirationSeconds: 3600\n          path: token",
               "persistence:\n  bundle:\n    type: projected\n    defaultMode: 0400\n    sources:\n      - serviceAccountToken:\n          audience: vault\n          path: vault-token\n      - configMap:\n          name: ca-bundle\n          items:\n            - key: ca.crt\n              path: ca.crt"
@@ -15600,7 +15642,8 @@
                           "type": "boolean"
                         },
                         "defaultUser": {
-                          "description": "Owner UID for all files from this source, set at creation. Requires Kubernetes 1.38 or newer. Individual items can override with 'user'.",
+                          "deprecated": true,
+                          "description": "Kubernetes does not permit defaultUser on this source. Set defaultUser on the projected volume. To set the owner for one item, use user on that item.",
                           "format": "int64",
                           "type": "integer"
                         },
@@ -15622,7 +15665,7 @@
                                 "type": "integer"
                               },
                               "user": {
-                                "description": "Owner UID for this file. Overrides the source-level 'defaultUser'. Requires Kubernetes 1.38 or newer.",
+                                "description": "The file owner UID takes precedence over defaultUser on the projected volume. It requires Kubernetes 1.38 or newer.",
                                 "format": "int64",
                                 "type": "integer"
                               }
@@ -15653,7 +15696,8 @@
                           "type": "boolean"
                         },
                         "defaultUser": {
-                          "description": "Owner UID for all files from this source, set at creation. Requires Kubernetes 1.38 or newer. Individual items can override with 'user'.",
+                          "deprecated": true,
+                          "description": "Kubernetes does not permit defaultUser on this source. Set defaultUser on the projected volume. To set the owner for one item, use user on that item.",
                           "format": "int64",
                           "type": "integer"
                         },
@@ -15675,7 +15719,7 @@
                                 "type": "integer"
                               },
                               "user": {
-                                "description": "Owner UID for this file. Overrides the source-level 'defaultUser'. Requires Kubernetes 1.38 or newer.",
+                                "description": "The file owner UID takes precedence over defaultUser on the projected volume. It requires Kubernetes 1.38 or newer.",
                                 "format": "int64",
                                 "type": "integer"
                               }
