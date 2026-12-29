@@ -3,6 +3,29 @@ entries:
   fleet-for-esphome:
   - apiVersion: v2
     appVersion: 1.8.1
+    created: "2026-12-29T09:57:29.226474596Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.5.2
+    description: Fleet for ESPHome
+    digest: be8d6ec667afbd24081fba16fde04b30b1dda0a1ec9c3bccbbcee663b353955f
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/fleet-for-esphome
+    keywords:
+    - esphome
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: fleet-for-esphome
+    sources:
+    - https://github.com/weirded/fleet-for-esphome
+    - https://ghcr.io/weirded/esphome-dist-server
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/fleet-for-esphome-0.8.1/fleet-for-esphome-0.8.1.tgz
+    version: 0.8.1
+  - apiVersion: v2
+    appVersion: 1.8.1
     created: "2026-12-29T02:06:06.282533065Z"
     dependencies:
     - name: common
@@ -364,6 +387,31 @@ entries:
     - https://github.com/reitermarkus/helm-charts/releases/download/fleet-for-esphome-0.1.0/fleet-for-esphome-0.1.0.tgz
     version: 0.1.0
   freshrss:
+  - apiVersion: v2
+    appVersion: 1.31.1
+    created: "2026-12-29T09:57:29.433256221Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.5.2
+    description: FreshRSS is a self-hosted RSS feed aggregator
+    digest: fc10e58b789795ad71be1cbe702dea06f0fbbdd21e440c961253dd804c93f646
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/freshrss
+    icon: https://avatars.githubusercontent.com/u/9414285
+    keywords:
+    - freshrss
+    - rss
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: freshrss
+    sources:
+    - https://github.com/FreshRSS/FreshRSS
+    - https://hub.docker.com/r/linuxserver/freshrss
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/freshrss-10.7.1/freshrss-10.7.1.tgz
+    version: 10.7.1
   - apiVersion: v2
     appVersion: 1.31.1
     created: "2026-12-29T02:06:06.44673729Z"
@@ -2266,6 +2314,28 @@ entries:
   icecast:
   - apiVersion: v2
     appVersion: 2.5.0
+    created: "2026-12-29T09:57:29.660155333Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.5.2
+    description: Icecast
+    digest: 1732e1b17b5a0737c22b949caeb23c8d4d8bb24121e5735f6b235d968c7c745f
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/icecast
+    keywords:
+    - icecast
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: icecast
+    sources:
+    - https://github.com/libretime/icecast-docker
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/icecast-1.1.1/icecast-1.1.1.tgz
+    version: 1.1.1
+  - apiVersion: v2
+    appVersion: 2.5.0
     created: "2026-12-29T02:06:06.601370689Z"
     dependencies:
     - name: common
@@ -2353,6 +2423,36 @@ entries:
     - https://github.com/reitermarkus/helm-charts/releases/download/icecast-1.0.0/icecast-1.0.0.tgz
     version: 1.0.0
   inventree:
+  - apiVersion: v2
+    appVersion: 1.7.8
+    created: "2026-12-29T09:57:29.837980007Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.5.2
+    - condition: redis-ha.enabled
+      name: redis-ha
+      repository: https://dandydeveloper.github.io/charts
+      version: 4.53.0
+    description: InvenTree is a self-hosted inventory management system
+    digest: ac275226094c60aeb6fd33bab1604ddd0754dc1511e673ddf9e8667d7201ac90
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/inventree
+    icon: https://inventree.org/assets/logo.png
+    keywords:
+    - inventree
+    - inventory
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: inventree
+    sources:
+    - https://inventree.org
+    - https://github.com/inventree/inventree
+    - https://hub.docker.com/r/inventree/inventree
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/inventree-16.11.1/inventree-16.11.1.tgz
+    version: 16.11.1
   - apiVersion: v2
     appVersion: 1.7.8
     created: "2026-12-29T02:06:06.89300152Z"
@@ -12337,6 +12437,28 @@ entries:
   ipmi-server:
   - apiVersion: v2
     appVersion: 1.2.7
+    created: "2026-12-29T09:57:30.025354234Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.5.2
+    description: IPMI Server
+    digest: 49903679a169bb044f68fde70dc4d94abaac4867e6bcc6d2201f9eb898f865e0
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/ipmi-server
+    keywords:
+    - ipmi
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: ipmi-server
+    sources:
+    - https://github.com/mneveroff/ipmi-server
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/ipmi-server-1.5.1/ipmi-server-1.5.1.tgz
+    version: 1.5.1
+  - apiVersion: v2
+    appVersion: 1.2.7
     created: "2026-12-29T02:06:07.110174061Z"
     dependencies:
     - name: common
@@ -12578,6 +12700,33 @@ entries:
     - https://github.com/reitermarkus/helm-charts/releases/download/ipmi-server-0.1.0/ipmi-server-0.1.0.tgz
     version: 0.1.0
   lancache:
+  - apiVersion: v2
+    appVersion: latest
+    created: "2026-12-29T09:57:30.233463626Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.5.2
+    description: LanCache is a caching proxy server for game downloads
+    digest: 5e66c97d0739ecd77494e50f5e758e21bbc68dd8d33ca736b3f63df68d19c1b5
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/lancache
+    icon: https://avatars.githubusercontent.com/u/16938914
+    keywords:
+    - lancache
+    - steam
+    - proxy
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: lancache
+    sources:
+    - https://github.com/lancachenet/monolithic
+    - https://hub.docker.com/r/lancachenet/monolithic
+    - https://hub.docker.com/r/lancachenet/lancache-dns
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/lancache-5.5.1/lancache-5.5.1.tgz
+    version: 5.5.1
   - apiVersion: v2
     appVersion: latest
     created: "2026-12-29T02:06:07.29587718Z"
@@ -13913,6 +14062,31 @@ entries:
   mumble:
   - apiVersion: v2
     appVersion: 1.6.1001
+    created: "2026-12-29T09:57:30.636357737Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.5.2
+    description: Mumble Server
+    digest: 2a061b38b8e03bd044f35f15eb55b2a1a6a497fc61a0447e28dc30aeaabce28c
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/mumble
+    icon: https://www.mumble.info/css/mumble.svg
+    keywords:
+    - mumble
+    - voice-chat
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: mumble
+    sources:
+    - https://github.com/mumble-voip/mumble-docker
+    - https://hub.docker.com/r/mumblevoip/mumble-server
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/mumble-5.5.1/mumble-5.5.1.tgz
+    version: 5.5.1
+  - apiVersion: v2
+    appVersion: 1.6.1001
     created: "2026-12-29T02:06:07.459830855Z"
     dependencies:
     - name: common
@@ -15211,6 +15385,28 @@ entries:
   music-assistant-alexa-skill:
   - apiVersion: v2
     appVersion: 0.0.39-beta
+    created: "2026-12-29T09:57:30.872724179Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.5.2
+    description: Music Assistant Alexa Skill
+    digest: 42d18cd7127c9cf7fa2b9dee9eda82d5c22f1a9ea21ab09753d9e279fc566680
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/music-assistant-alexa-skill
+    keywords:
+    - ipmi
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: music-assistant-alexa-skill
+    sources:
+    - https://github.com/alams154/music-assistant-alexa-skill-prototype
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/music-assistant-alexa-skill-1.2.1/music-assistant-alexa-skill-1.2.1.tgz
+    version: 1.2.1
+  - apiVersion: v2
+    appVersion: 0.0.39-beta
     created: "2026-12-29T02:06:07.753999806Z"
     dependencies:
     - name: common
@@ -15298,6 +15494,32 @@ entries:
     - https://github.com/reitermarkus/helm-charts/releases/download/music-assistant-alexa-skill-1.0.0/music-assistant-alexa-skill-1.0.0.tgz
     version: 1.0.0
   openhab:
+  - apiVersion: v2
+    appVersion: 5.3.0
+    created: "2026-12-29T09:57:31.059855579Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.5.2
+    description: openHAB - a vendor and technology agnostic open source automation
+      software for your home
+    digest: 089928a522d463d720d2eddae9288148bb0d9967eb01028c652672e5d5bc8c7c
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/openhab
+    icon: https://www.openhab.org/openhab-logo-square.png
+    keywords:
+    - openhab
+    - home-automation
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: openhab
+    sources:
+    - https://www.openhab.org
+    - https://hub.docker.com/r/openhab/openhab
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/openhab-7.7.1/openhab-7.7.1.tgz
+    version: 7.7.1
   - apiVersion: v2
     appVersion: 5.3.0
     created: "2026-12-29T02:06:07.936837618Z"
@@ -17411,6 +17633,29 @@ entries:
   prometheus-nut-exporter:
   - apiVersion: v2
     appVersion: 1.2.1
+    created: "2026-12-29T09:57:31.246788026Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.5.2
+    description: Prometheus NUT Exporter
+    digest: 0dfd773a11bb95fcc78f49790ead01f5385abe6d7b50aa9bc2752ef9a1726f65
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/prometheus-nut-exporter
+    keywords:
+    - nut
+    - ups
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: prometheus-nut-exporter
+    sources:
+    - https://github.com/HON95/prometheus-nut-exporter
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/prometheus-nut-exporter-2.5.1/prometheus-nut-exporter-2.5.1.tgz
+    version: 2.5.1
+  - apiVersion: v2
+    appVersion: 1.2.1
     created: "2026-12-29T02:06:08.092343556Z"
     dependencies:
     - name: common
@@ -18031,6 +18276,31 @@ entries:
     - https://github.com/reitermarkus/helm-charts/releases/download/prometheus-nut-exporter-0.1.0/prometheus-nut-exporter-0.1.0.tgz
     version: 0.1.0
   sdtd:
+  - apiVersion: v2
+    appVersion: main
+    created: "2026-12-29T09:57:31.460227098Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.5.2
+    description: Dedicated server for 7 Days to Die
+    digest: 0a5eb4d749fb80d9febdc12499035c7dd42fbdc79a4a5f49204920ebc6118919
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/sdtd
+    icon: https://7daystodie.com/wp-content/uploads/2016/04/7dtd_site_icon.png
+    keywords:
+    - sdtd
+    - 7d2d
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: sdtd
+    sources:
+    - https://github.com/reitermarkus/7d2d
+    - https://ghcr.io/reitermarkus/7d2d
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/sdtd-5.5.1/sdtd-5.5.1.tgz
+    version: 5.5.1
   - apiVersion: v2
     appVersion: main
     created: "2026-12-29T02:06:08.262416822Z"
@@ -19240,6 +19510,30 @@ entries:
   sinusbot:
   - apiVersion: v2
     appVersion: 1.0.2
+    created: "2026-12-29T09:57:31.646464639Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.5.2
+    description: TeamSpeak & Discord Bot
+    digest: 33dd6db3e4d35a22c67d449612d7a3e23a724b2ec57f926085baba46d3efdcc5
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/sinusbot
+    icon: https://pbs.twimg.com/profile_images/613423613711122432/fFJZiB_t_400x400.png
+    keywords:
+    - sinusbot
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: sinusbot
+    sources:
+    - https://github.com/sinusbot/sinusbot-docker
+    - https://hub.docker.com/r/sinusbot/docker
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/sinusbot-5.5.1/sinusbot-5.5.1.tgz
+    version: 5.5.1
+  - apiVersion: v2
+    appVersion: 1.0.2
     created: "2026-12-29T02:06:08.560705592Z"
     dependencies:
     - name: common
@@ -20397,6 +20691,31 @@ entries:
     - https://reitermarkus.github.io/helm-charts/stable/sinusbot-1.1.0.tgz
     version: 1.1.0
   strongswan:
+  - apiVersion: v2
+    appVersion: 2.2.0
+    created: "2026-12-29T09:57:31.86150584Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.5.2
+    description: strongSwan – the OpenSource IPsec-based VPN Solution
+    digest: 942a9a9929d397fb7f8c0eb6feb52ba4f6b70cb0a3f697005e7f7fba0a5a3202
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/strongswan
+    icon: https://strongswan.org/images/strongswan_neu.png
+    keywords:
+    - strongswan
+    - vpn
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: strongswan
+    sources:
+    - https://github.com/reitermarkus/strongswan
+    - https://ghcr.io/reitermarkus/strongswan
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/strongswan-7.5.1/strongswan-7.5.1.tgz
+    version: 7.5.1
   - apiVersion: v2
     appVersion: 2.2.0
     created: "2026-12-29T02:06:08.758716399Z"
@@ -21913,6 +22232,30 @@ entries:
     - https://reitermarkus.github.io/helm-charts/stable/strongswan-1.3.0.tgz
     version: 1.3.0
   teamspeak:
+  - apiVersion: v2
+    appVersion: 3.13.9
+    created: "2026-12-29T09:57:32.051609548Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.5.2
+    description: TeamSpeak Server
+    digest: eba5cc9d2803bdbf8c64eccb54af31a1c2f67e937fea4a7cc2af1c1f3d302bc3
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/teamspeak
+    icon: https://teamspeak.com/user/themes/teamspeak/images/logo_inverse.svg
+    keywords:
+    - teamspeak
+    - voice-chat
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: teamspeak
+    sources:
+    - https://hub.docker.com/_/teamspeak
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/teamspeak-5.5.1/teamspeak-5.5.1.tgz
+    version: 5.5.1
   - apiVersion: v2
     appVersion: 3.13.9
     created: "2026-12-29T02:06:08.913228236Z"
@@ -23989,6 +24332,28 @@ entries:
   wyoming-moonshine:
   - apiVersion: v2
     appVersion: latest
+    created: "2026-12-29T09:57:32.232951777Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.5.2
+    description: Wyoming Moonshine
+    digest: c217b10c5fa3a0b7fc53dd0d6a7e5c0f769965360a8661bf435084393d2d0418
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/wyoming-moonshine
+    keywords:
+    - ipmi
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: wyoming-moonshine
+    sources:
+    - https://github.com/marco-taylor/moonshine-stt-wyoming
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-moonshine-1.2.1/wyoming-moonshine-1.2.1.tgz
+    version: 1.2.1
+  - apiVersion: v2
+    appVersion: latest
     created: "2026-12-29T02:06:09.072345799Z"
     dependencies:
     - name: common
@@ -24076,6 +24441,28 @@ entries:
     - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-moonshine-1.0.0/wyoming-moonshine-1.0.0.tgz
     version: 1.0.0
   wyoming-supertonic3:
+  - apiVersion: v2
+    appVersion: sha-46f69ca
+    created: "2026-12-29T09:57:32.424994302Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.5.2
+    description: Wyoming Supertonic 3
+    digest: 8f425bb6b59c2a77790c218bf426a27858afad501abf11552a97d74a7b23e26b
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/wyoming-supertonic3
+    keywords:
+    - ipmi
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: wyoming-supertonic3
+    sources:
+    - https://github.com/marco-taylor/supertonic3-tts-german-wyoming
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-supertonic3-1.2.1/wyoming-supertonic3-1.2.1.tgz
+    version: 1.2.1
   - apiVersion: v2
     appVersion: sha-46f69ca
     created: "2026-12-29T02:06:09.233671436Z"
@@ -24189,6 +24576,28 @@ entries:
   wyoming-vosk:
   - apiVersion: v2
     appVersion: 1.5.1
+    created: "2026-12-29T09:57:32.601432565Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.5.2
+    description: Wyoming Vosk
+    digest: dac7b93ef87492dbb605b70d01a7dfeaf60a0fffba7e748abbe2951d83e0554d
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/wyoming-vosk
+    keywords:
+    - ipmi
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: wyoming-vosk
+    sources:
+    - https://github.com/rhasspy/wyoming-vosk
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-vosk-1.2.1/wyoming-vosk-1.2.1.tgz
+    version: 1.2.1
+  - apiVersion: v2
+    appVersion: 1.5.1
     created: "2026-12-29T02:06:09.418744537Z"
     dependencies:
     - name: common
@@ -24275,4 +24684,4 @@ entries:
     urls:
     - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-vosk-1.0.1/wyoming-vosk-1.0.1.tgz
     version: 1.0.1
-generated: "2026-12-29T02:06:09.420441494Z"
+generated: "2026-12-29T09:57:32.605086014Z"
