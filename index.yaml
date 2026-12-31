@@ -2,6 +2,29 @@ apiVersion: v1
 entries:
   fleet-for-esphome:
   - apiVersion: v2
+    appVersion: 1.8.2
+    created: "2026-12-31T20:46:22.894163134Z"
+    dependencies:
+    - name: common
+      repository: https://bjw-s-labs.github.io/helm-charts/
+      version: 5.5.2
+    description: Fleet for ESPHome
+    digest: 4ab5fc96a9c9b9e1251f4529ea988b019144d9406ee589a076277f36f2cad26c
+    home: https://github.com/reitermarkus/helm-charts/tree/main/charts/fleet-for-esphome
+    keywords:
+    - esphome
+    kubeVersion: '>=1.36.0-0'
+    maintainers:
+    - email: me@reitermark.us
+      name: reitermarkus
+    name: fleet-for-esphome
+    sources:
+    - https://github.com/weirded/fleet-for-esphome
+    - https://ghcr.io/weirded/esphome-dist-server
+    urls:
+    - https://github.com/reitermarkus/helm-charts/releases/download/fleet-for-esphome-0.8.2/fleet-for-esphome-0.8.2.tgz
+    version: 0.8.2
+  - apiVersion: v2
     appVersion: 1.8.1
     created: "2026-12-29T09:57:29.226474596Z"
     dependencies:
@@ -24684,4 +24707,4 @@ entries:
     urls:
     - https://github.com/reitermarkus/helm-charts/releases/download/wyoming-vosk-1.0.1/wyoming-vosk-1.0.1.tgz
     version: 1.0.1
-generated: "2026-12-29T09:57:32.605086014Z"
+generated: "2026-12-31T20:46:22.895475737Z"
